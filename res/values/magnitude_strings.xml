@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_key_magnitude" translatable="false">top_level_magnitude</string>
+
+    <string name="magnitude_title">Magnitude</string>
+    <string name="magnitude_summary">Look, clock, screen, sound and privacy</string>
+</resources>

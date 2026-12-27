@@ -123,4 +123,5 @@
     <string name="magnitude_build_unofficial">Unofficial build</string>
     <string name="magnitude_model_official"><xliff:g id="model">%1$s</xliff:g>, official</string>
     <string name="magnitude_model_unofficial"><xliff:g id="model">%1$s</xliff:g>, unofficial</string>
+    <string name="magnitude_about_scalar" translatable="false">Scalar</string>
 </resources>

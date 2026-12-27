@@ -51,6 +51,11 @@
         android:key="magnitude_look_lock_screen"
         android:title="@string/magnitude_look_lock_screen">
 
+        <org.scalar.settings.widget.OptionsPreference
+            android:key="magnitude_media_cover"
+            android:title="@string/magnitude_cover_title"
+            settings:controller="org.scalar.settings.look.MediaCoverPreferenceController" />
+
         <org.scalar.settings.widget.LinkPreference
             android:key="magnitude_scalar_field"
             android:title="@string/magnitude_scalar_field_title"

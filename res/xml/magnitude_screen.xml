@@ -6,6 +6,13 @@
     android:title="@string/magnitude_screen_title">
 
     <ListPreference
+        android:key="magnitude_screen_off_animation"
+        android:title="@string/magnitude_screen_off_title"
+        android:entries="@array/magnitude_screen_off_entries"
+        android:entryValues="@array/magnitude_screen_off_values"
+        settings:controller="org.scalar.settings.screen.ScreenOffAnimationPreferenceController" />
+
+    <ListPreference
         android:key="magnitude_aod_timeout"
         android:title="@string/magnitude_aod_timeout_title"
         android:entries="@array/magnitude_aod_timeout_entries"

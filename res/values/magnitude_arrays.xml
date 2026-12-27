@@ -34,6 +34,21 @@
         <item>3</item>
     </string-array>
 
+    <string-array name="magnitude_screen_off_entries">
+        <item>@string/magnitude_screen_off_fade</item>
+        <item>@string/magnitude_screen_off_crt</item>
+        <item>@string/magnitude_screen_off_iris</item>
+        <item>@string/magnitude_screen_off_desaturate</item>
+        <item>@string/magnitude_screen_off_shutter</item>
+    </string-array>
+    <string-array name="magnitude_screen_off_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
     <string-array name="magnitude_aod_timeout_entries">
         <item>@string/magnitude_timeout_never</item>
         <item>@string/magnitude_timeout_10s</item>

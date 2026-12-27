@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="magnitude_settings"
     android:title="@string/magnitude_title">
+
+    <org.scalar.settings.look.PreviewPreference
+        android:key="magnitude_preview"
+        settings:searchable="false" />
+
+    <org.scalar.settings.widget.TabCategory
+        android:key="magnitude_look_color"
+        android:title="@string/magnitude_look_color">
+
+        <org.scalar.settings.widget.OptionsPreference
+            android:key="magnitude_theme_style"
+            android:title="@string/magnitude_theme_style_title"
+            settings:controller="org.scalar.settings.look.ThemeStylePreferenceController" />
+    </org.scalar.settings.widget.TabCategory>
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="magnitude_divider"
+        android:layout="@layout/magnitude_divider"
+        android:selectable="false"
+        settings:searchable="false" />
 </PreferenceScreen>

@@ -82,4 +82,11 @@
         android:summary="@string/magnitude_screen_summary"
         android:icon="@drawable/ic_magnitude_screen"
         android:fragment="org.scalar.settings.screen.ScreenSettings" />
+
+    <org.scalar.settings.widget.PagePreference
+        android:key="magnitude_sound"
+        android:title="@string/magnitude_sound_title"
+        android:summary="@string/magnitude_sound_summary"
+        android:icon="@drawable/ic_magnitude_sound"
+        android:fragment="org.scalar.settings.sound.SoundSettings" />
 </PreferenceScreen>

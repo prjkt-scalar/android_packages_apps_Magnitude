@@ -84,4 +84,12 @@
     <string name="magnitude_low_power_rr_summary">Turn off to keep the high refresh rate</string>
     <string name="magnitude_squeeze_title">Power button squeeze</string>
     <string name="magnitude_squeeze_summary">Squeeze the screen when the power button opens the assistant</string>
+
+    <!-- Sound -->
+    <string name="magnitude_sound_title">Sound</string>
+    <string name="magnitude_sound_summary">App volume and vibration</string>
+    <string name="magnitude_app_volume_title">Per-app volume</string>
+    <string name="magnitude_app_volume_summary">Show a slider for each playing app in the volume panel</string>
+    <string name="magnitude_volume_haptics_title">Volume slider vibration</string>
+    <string name="magnitude_volume_haptics_summary">Vibrate while dragging the volume slider</string>
 </resources>

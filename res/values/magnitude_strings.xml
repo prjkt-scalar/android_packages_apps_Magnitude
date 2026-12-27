@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="menu_key_magnitude" translatable="false">top_level_magnitude</string>
 
     <string name="magnitude_title">Magnitude</string>
@@ -67,6 +67,12 @@
     <!-- Screen -->
     <string name="magnitude_screen_title">Screen</string>
     <string name="magnitude_screen_summary">Always-on display and refresh rate</string>
+    <string name="magnitude_screen_off_title">Screen-off animation</string>
+    <string name="magnitude_screen_off_fade">Fade</string>
+    <string name="magnitude_screen_off_crt">Old TV</string>
+    <string name="magnitude_screen_off_iris">Iris</string>
+    <string name="magnitude_screen_off_desaturate">Fade to gray</string>
+    <string name="magnitude_screen_off_shutter">Shutter</string>
     <string name="magnitude_aod_timeout_title">Turn off always-on display after</string>
     <string name="magnitude_timeout_never">Never</string>
     <string name="magnitude_timeout_10s">10 seconds</string>
@@ -111,4 +117,10 @@
     <string name="magnitude_clipboard_timeout_title">Clear after</string>
     <string name="magnitude_timeout_15m">15 minutes</string>
     <string name="magnitude_timeout_1h">1 hour</string>
+
+    <!-- About phone -->
+    <string name="magnitude_build_official">Official build</string>
+    <string name="magnitude_build_unofficial">Unofficial build</string>
+    <string name="magnitude_model_official"><xliff:g id="model">%1$s</xliff:g>, official</string>
+    <string name="magnitude_model_unofficial"><xliff:g id="model">%1$s</xliff:g>, unofficial</string>
 </resources>

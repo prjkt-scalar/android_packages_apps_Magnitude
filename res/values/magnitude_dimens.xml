@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="magnitude_about_header_height">212dp</dimen>
+    <dimen name="magnitude_about_blur_radius">32dp</dimen>
+    <dimen name="magnitude_about_logo_size">118dp</dimen>
+    <dimen name="magnitude_about_logo_center">92dp</dimen>
+    <dimen name="magnitude_about_logo_stroke">1.5dp</dimen>
+    <dimen name="magnitude_about_rings_width">288dp</dimen>
+    <dimen name="magnitude_about_rings_fade">152dp</dimen>
+    <dimen name="magnitude_about_ring_start">7dp</dimen>
+    <dimen name="magnitude_about_ring_step">21dp</dimen>
+</resources>

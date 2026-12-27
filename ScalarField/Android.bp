@@ -1,0 +1,6 @@
+android_app {
+    name: "ScalarField",
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    product_specific: true,
+}

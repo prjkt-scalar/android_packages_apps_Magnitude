@@ -89,4 +89,11 @@
         android:summary="@string/magnitude_sound_summary"
         android:icon="@drawable/ic_magnitude_sound"
         android:fragment="org.scalar.settings.sound.SoundSettings" />
+
+    <org.scalar.settings.widget.PagePreference
+        android:key="magnitude_privacy"
+        android:title="@string/magnitude_privacy_title"
+        android:summary="@string/magnitude_privacy_summary"
+        android:icon="@drawable/ic_magnitude_privacy"
+        android:fragment="org.scalar.settings.privacy.PrivacySettings" />
 </PreferenceScreen>

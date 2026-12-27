@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="magnitude_privacy_screen"
+    android:title="@string/magnitude_privacy_title">
+
+    <Preference
+        android:key="magnitude_access"
+        android:title="@string/magnitude_access_title"
+        android:summary="@string/magnitude_access_summary"
+        android:fragment="org.scalar.settings.privacy.AccessMapSettings" />
+</PreferenceScreen>

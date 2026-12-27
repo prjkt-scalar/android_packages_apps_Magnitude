@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="magnitude_access_screen"
+    android:title="@string/magnitude_access_title">
+
+    <org.scalar.settings.privacy.AccessMapPreference
+        android:key="magnitude_access_map"
+        settings:isPreferenceVisible="false"
+        settings:searchable="false" />
+
+    <PreferenceCategory
+        android:key="magnitude_access_apps"
+        android:title="@string/magnitude_access_apps_title"
+        settings:isPreferenceVisible="false" />
+
+    <Preference
+        android:key="magnitude_access_empty"
+        android:title="@string/magnitude_access_empty"
+        android:selectable="false"
+        settings:isPreferenceVisible="false"
+        settings:searchable="false" />
+</PreferenceScreen>

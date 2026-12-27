@@ -92,4 +92,15 @@
     <string name="magnitude_app_volume_summary">Show a slider for each playing app in the volume panel</string>
     <string name="magnitude_volume_haptics_title">Volume slider vibration</string>
     <string name="magnitude_volume_haptics_summary">Vibrate while dragging the volume slider</string>
+
+    <!-- Privacy -->
+    <string name="magnitude_privacy_title">Privacy</string>
+    <string name="magnitude_privacy_summary">See and limit what apps can reach</string>
+    <string name="magnitude_access_title">Access map</string>
+    <string name="magnitude_access_summary">Apps that used your camera, microphone or location</string>
+    <string name="magnitude_access_apps_title">Last 7 days</string>
+    <string name="magnitude_access_empty">No app used them in the last 7 days</string>
+    <string name="magnitude_access_camera">Camera %1$d</string>
+    <string name="magnitude_access_microphone">Microphone %1$d</string>
+    <string name="magnitude_access_location">Location %1$d</string>
 </resources>

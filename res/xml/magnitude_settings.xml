@@ -47,6 +47,17 @@
             settings:controller="org.scalar.settings.look.ThemedIconsPreferenceController" />
     </org.scalar.settings.widget.TabCategory>
 
+    <org.scalar.settings.widget.TabCategory
+        android:key="magnitude_look_lock_screen"
+        android:title="@string/magnitude_look_lock_screen">
+
+        <org.scalar.settings.widget.LinkPreference
+            android:key="magnitude_scalar_field"
+            android:title="@string/magnitude_scalar_field_title"
+            android:summary="@string/magnitude_scalar_field_summary"
+            settings:controller="org.scalar.settings.look.ScalarFieldPreferenceController" />
+    </org.scalar.settings.widget.TabCategory>
+
     <com.android.settingslib.widget.LayoutPreference
         android:key="magnitude_divider"
         android:layout="@layout/magnitude_divider"

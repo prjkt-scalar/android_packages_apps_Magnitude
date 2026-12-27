@@ -36,6 +36,11 @@
     <string name="magnitude_themed_icons_title">Themed icons</string>
     <string name="magnitude_themed_icons_summary">Color home screen icons to match the theme</string>
 
+    <string name="magnitude_scalar_field_title">Scalar Field</string>
+    <string name="magnitude_scalar_field_summary">Live wallpaper that moves with touch and music</string>
+
     <string name="magnitude_media_panel_notifications">Notifications</string>
     <string name="magnitude_media_panel_quick_settings">Quick settings</string>
+
+    <string name="magnitude_look_lock_screen">Lock screen</string>
 </resources>

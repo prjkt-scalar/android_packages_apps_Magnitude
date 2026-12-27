@@ -33,4 +33,21 @@
         <item>2</item>
         <item>3</item>
     </string-array>
+
+    <string-array name="magnitude_aod_timeout_entries">
+        <item>@string/magnitude_timeout_never</item>
+        <item>@string/magnitude_timeout_10s</item>
+        <item>@string/magnitude_timeout_30s</item>
+        <item>@string/magnitude_timeout_1m</item>
+        <item>@string/magnitude_timeout_2m</item>
+        <item>@string/magnitude_timeout_5m</item>
+    </string-array>
+    <string-array name="magnitude_aod_timeout_values" translatable="false">
+        <item>0</item>
+        <item>10000</item>
+        <item>30000</item>
+        <item>60000</item>
+        <item>120000</item>
+        <item>300000</item>
+    </string-array>
 </resources>

@@ -75,4 +75,11 @@
         android:summary="@string/magnitude_clock_summary"
         android:icon="@drawable/ic_magnitude_clock"
         android:fragment="org.scalar.settings.clock.ClockSettings" />
+
+    <org.scalar.settings.widget.PagePreference
+        android:key="magnitude_screen"
+        android:title="@string/magnitude_screen_title"
+        android:summary="@string/magnitude_screen_summary"
+        android:icon="@drawable/ic_magnitude_screen"
+        android:fragment="org.scalar.settings.screen.ScreenSettings" />
 </PreferenceScreen>

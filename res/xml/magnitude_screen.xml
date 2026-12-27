@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="magnitude_screen_screen"
+    android:title="@string/magnitude_screen_title">
+
+    <ListPreference
+        android:key="magnitude_aod_timeout"
+        android:title="@string/magnitude_aod_timeout_title"
+        android:entries="@array/magnitude_aod_timeout_entries"
+        android:entryValues="@array/magnitude_aod_timeout_values"
+        settings:controller="org.scalar.settings.screen.AodTimeoutPreferenceController" />
+
+    <lineageos.preference.SecureSettingSwitchPreference
+        android:key="doze_for_notifications"
+        android:title="@string/magnitude_doze_notifications_title"
+        android:summary="@string/magnitude_doze_notifications_summary"
+        android:defaultValue="true"
+        settings:controller="org.scalar.settings.screen.AmbientPreferenceController" />
+
+    <lineageos.preference.SecureSettingSwitchPreference
+        android:key="doze_tap_gesture_ambient"
+        android:title="@string/magnitude_doze_tap_title"
+        android:summary="@string/magnitude_doze_tap_summary"
+        android:defaultValue="false"
+        settings:controller="org.scalar.settings.screen.AmbientPreferenceController" />
+
+    <lineageos.preference.SecureSettingSwitchPreference
+        android:key="doze_pick_up_gesture_ambient"
+        android:title="@string/magnitude_doze_pickup_title"
+        android:summary="@string/magnitude_doze_pickup_summary"
+        android:defaultValue="false"
+        settings:controller="org.scalar.settings.screen.AmbientPreferenceController" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="low_power_rr_switch"
+        android:title="@string/magnitude_low_power_rr_title"
+        android:summary="@string/magnitude_low_power_rr_summary"
+        android:defaultValue="true"
+        settings:controller="org.scalar.settings.screen.BatterySaverRefreshRatePreferenceController" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="power_long_press_squeeze"
+        android:title="@string/magnitude_squeeze_title"
+        android:summary="@string/magnitude_squeeze_summary"
+        android:defaultValue="true" />
+</PreferenceScreen>

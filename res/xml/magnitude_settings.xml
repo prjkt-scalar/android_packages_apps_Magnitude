@@ -14,9 +14,21 @@
         android:title="@string/magnitude_look_color">
 
         <org.scalar.settings.widget.OptionsPreference
+            android:key="magnitude_accent"
+            android:title="@string/magnitude_accent_title"
+            settings:controller="org.scalar.settings.look.AccentColorPreferenceController" />
+
+        <org.scalar.settings.widget.OptionsPreference
             android:key="magnitude_theme_style"
             android:title="@string/magnitude_theme_style_title"
             settings:controller="org.scalar.settings.look.ThemeStylePreferenceController" />
+
+        <org.scalar.settings.widget.LineageSecureSwitchPreference
+            android:key="berry_black_theme"
+            android:title="@string/magnitude_black_title"
+            android:summary="@string/magnitude_black_summary"
+            android:defaultValue="false"
+            settings:searchable="false" />
     </org.scalar.settings.widget.TabCategory>
 
     <com.android.settingslib.widget.LayoutPreference

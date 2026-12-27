@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="magnitude_accent_entries">
+        <item>@string/magnitude_accent_blue</item>
+        <item>@string/magnitude_accent_teal</item>
+        <item>@string/magnitude_accent_green</item>
+        <item>@string/magnitude_accent_yellow</item>
+        <item>@string/magnitude_accent_orange</item>
+        <item>@string/magnitude_accent_red</item>
+        <item>@string/magnitude_accent_pink</item>
+        <item>@string/magnitude_accent_purple</item>
+    </string-array>
+    <string-array name="magnitude_accent_values" translatable="false">
+        <item>1A73E8</item>
+        <item>00897B</item>
+        <item>43A047</item>
+        <item>F9A825</item>
+        <item>F4511E</item>
+        <item>D93025</item>
+        <item>D81B60</item>
+        <item>7E57C2</item>
+    </string-array>
+</resources>

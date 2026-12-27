@@ -18,6 +18,19 @@
     <string name="magnitude_style_rainbow">Rainbow</string>
     <string name="magnitude_style_fruit">Fruit salad</string>
 
+    <string name="magnitude_accent_title">Accent color</string>
+    <string name="magnitude_accent_wallpaper">Wallpaper</string>
+    <string name="magnitude_accent_blue">Blue</string>
+    <string name="magnitude_accent_teal">Teal</string>
+    <string name="magnitude_accent_green">Green</string>
+    <string name="magnitude_accent_yellow">Yellow</string>
+    <string name="magnitude_accent_orange">Orange</string>
+    <string name="magnitude_accent_red">Red</string>
+    <string name="magnitude_accent_pink">Pink</string>
+    <string name="magnitude_accent_purple">Purple</string>
+    <string name="magnitude_black_title">Pure black</string>
+    <string name="magnitude_black_summary">Black background in dark theme</string>
+
     <string name="magnitude_media_panel_notifications">Notifications</string>
     <string name="magnitude_media_panel_quick_settings">Quick settings</string>
 </resources>

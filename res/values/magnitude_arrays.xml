@@ -50,4 +50,17 @@
         <item>120000</item>
         <item>300000</item>
     </string-array>
+
+    <string-array name="magnitude_clipboard_timeout_entries">
+        <item>@string/magnitude_timeout_1h</item>
+        <item>@string/magnitude_timeout_15m</item>
+        <item>@string/magnitude_timeout_5m</item>
+        <item>@string/magnitude_timeout_1m</item>
+    </string-array>
+    <string-array name="magnitude_clipboard_timeout_values" translatable="false">
+        <item>3600000</item>
+        <item>900000</item>
+        <item>300000</item>
+        <item>60000</item>
+    </string-array>
 </resources>

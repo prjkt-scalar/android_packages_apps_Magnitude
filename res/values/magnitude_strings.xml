@@ -103,4 +103,12 @@
     <string name="magnitude_access_camera">Camera %1$d</string>
     <string name="magnitude_access_microphone">Microphone %1$d</string>
     <string name="magnitude_access_location">Location %1$d</string>
+
+    <string name="magnitude_power_menu_title">Power menu on lock screen</string>
+    <string name="magnitude_power_menu_summary">Turn off so nobody can power off the phone without unlocking it</string>
+    <string name="magnitude_clipboard_title">Clear clipboard</string>
+    <string name="magnitude_clipboard_summary">Remove copied text after a while</string>
+    <string name="magnitude_clipboard_timeout_title">Clear after</string>
+    <string name="magnitude_timeout_15m">15 minutes</string>
+    <string name="magnitude_timeout_1h">1 hour</string>
 </resources>

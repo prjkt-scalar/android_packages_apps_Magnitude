@@ -31,6 +31,22 @@
             settings:searchable="false" />
     </org.scalar.settings.widget.TabCategory>
 
+    <org.scalar.settings.widget.TabCategory
+        android:key="magnitude_look_icons"
+        android:title="@string/magnitude_look_icons">
+
+        <org.scalar.settings.widget.OptionsPreference
+            android:key="magnitude_icon_shape"
+            android:title="@string/magnitude_icon_shape_title"
+            settings:controller="org.scalar.settings.look.IconShapePreferenceController" />
+
+        <org.scalar.settings.widget.FlatSwitchPreference
+            android:key="magnitude_themed_icons"
+            android:title="@string/magnitude_themed_icons_title"
+            android:summary="@string/magnitude_themed_icons_summary"
+            settings:controller="org.scalar.settings.look.ThemedIconsPreferenceController" />
+    </org.scalar.settings.widget.TabCategory>
+
     <com.android.settingslib.widget.LayoutPreference
         android:key="magnitude_divider"
         android:layout="@layout/magnitude_divider"

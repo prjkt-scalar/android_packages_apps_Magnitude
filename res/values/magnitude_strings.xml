@@ -31,6 +31,11 @@
     <string name="magnitude_black_title">Pure black</string>
     <string name="magnitude_black_summary">Black background in dark theme</string>
 
+    <string name="magnitude_look_icons">Icons</string>
+    <string name="magnitude_icon_shape_title">Icon shape</string>
+    <string name="magnitude_themed_icons_title">Themed icons</string>
+    <string name="magnitude_themed_icons_summary">Color home screen icons to match the theme</string>
+
     <string name="magnitude_media_panel_notifications">Notifications</string>
     <string name="magnitude_media_panel_quick_settings">Quick settings</string>
 </resources>

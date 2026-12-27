@@ -20,4 +20,17 @@
         <item>D81B60</item>
         <item>7E57C2</item>
     </string-array>
+
+    <string-array name="magnitude_clock_transition_entries">
+        <item>@string/magnitude_clock_cascade</item>
+        <item>@string/magnitude_clock_ripple</item>
+        <item>@string/magnitude_clock_rain</item>
+        <item>@string/magnitude_clock_none</item>
+    </string-array>
+    <string-array name="magnitude_clock_transition_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
 </resources>

@@ -68,4 +68,11 @@
         android:layout="@layout/magnitude_divider"
         android:selectable="false"
         settings:searchable="false" />
+
+    <org.scalar.settings.widget.PagePreference
+        android:key="magnitude_clock"
+        android:title="@string/magnitude_clock_title"
+        android:summary="@string/magnitude_clock_summary"
+        android:icon="@drawable/ic_magnitude_clock"
+        android:fragment="org.scalar.settings.clock.ClockSettings" />
 </PreferenceScreen>

@@ -18,14 +18,21 @@ package org.scalar.settings.widget;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.view.View;
+import android.widget.TextView;
 
 import com.android.settings.R;
 
-/** Lets the user pick one of two options that share the width. */
+/** Lets the user pick one of a few words that share the width. */
 public class ChoicePreference extends OptionsPreference {
 
     public ChoicePreference(Context context, AttributeSet attrs) {
         super(context, attrs, R.layout.magnitude_choice);
         setLayoutResource(R.layout.magnitude_choices);
+    }
+
+    @Override
+    protected void bindOption(View item, Option option) {
+        ((TextView) item).setText(option.label());
     }
 }

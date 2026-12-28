@@ -19,9 +19,9 @@ package org.scalar.settings.look;
 import android.content.Context;
 import android.provider.Settings;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
@@ -35,6 +35,10 @@ import java.util.List;
 public class ShadePreferenceController extends BasePreferenceController
         implements Preference.OnPreferenceChangeListener {
 
+    private static final String KEY_MEDIA_PANEL = "magnitude_media_panel";
+
+    private Preference mMediaPanel;
+
     public ShadePreferenceController(Context context, String key) {
         super(context, key);
     }
@@ -46,25 +50,30 @@ public class ShadePreferenceController extends BasePreferenceController
     }
 
     @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        mMediaPanel = screen.findPreference(KEY_MEDIA_PANEL);
+    }
+
+    @Override
     public void updateState(Preference preference) {
         final int value = Settings.Secure.getInt(mContext.getContentResolver(),
                 Settings.Secure.DUAL_SHADE, 1);
         ((OptionsPreference) preference).setOptions(List.of(
-                createOption(0, R.string.magnitude_shade_together,
-                        R.drawable.magnitude_shade_together),
-                createOption(1, R.string.magnitude_shade_split,
-                        R.drawable.magnitude_shade_split)),
+                createOption(0, R.string.magnitude_shade_together),
+                createOption(1, R.string.magnitude_shade_split)),
                 String.valueOf(value));
+        mMediaPanel.setVisible(value == 1);
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
+        mMediaPanel.setVisible("1".equals(newValue));
         return Settings.Secure.putString(mContext.getContentResolver(),
                 Settings.Secure.DUAL_SHADE, (String) newValue);
     }
 
-    private Option createOption(int value, @StringRes int label, @DrawableRes int preview) {
-        return new Option(String.valueOf(value), mContext.getString(label),
-                mContext.getDrawable(preview));
+    private Option createOption(int value, @StringRes int label) {
+        return new Option(String.valueOf(value), mContext.getString(label));
     }
 }

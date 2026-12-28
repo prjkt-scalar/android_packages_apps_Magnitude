@@ -34,10 +34,19 @@ import com.android.settingslib.widget.GroupSectionDividerMixin;
 
 import java.util.List;
 
-/** Lets the user pick one of a row of previews. */
+/** Lets the user pick one of a few previews. */
 public class OptionsPreference extends Preference implements GroupSectionDividerMixin {
 
-    public record Option(String value, CharSequence label, Drawable preview) {}
+    public record Option(String value, CharSequence label, Drawable preview, boolean wide) {
+
+        public Option(String value, CharSequence label, Drawable preview) {
+            this(value, label, preview, false);
+        }
+
+        public Option(String value, CharSequence label) {
+            this(value, label, null);
+        }
+    }
 
     private final int mItemLayout;
     private List<Option> mOptions = List.of();
@@ -64,6 +73,10 @@ public class OptionsPreference extends Preference implements GroupSectionDivider
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         final ViewGroup row = (ViewGroup) holder.findViewById(R.id.options);
+        final TextView selected = (TextView) holder.findViewById(R.id.selected_option);
+        if (row instanceof OptionsLayout layout) {
+            layout.setFirstWide(!mOptions.isEmpty() && mOptions.get(0).wide());
+        }
         while (row.getChildCount() > mOptions.size()) {
             row.removeViewAt(row.getChildCount() - 1);
         }
@@ -75,9 +88,12 @@ public class OptionsPreference extends Preference implements GroupSectionDivider
                 row.addView(item);
             }
             final Option option = mOptions.get(i);
-            item.<ImageView>findViewById(R.id.option_preview).setImageDrawable(option.preview());
-            item.<TextView>findViewById(R.id.option_label).setText(option.label());
-            item.setSelected(option.value().equals(mValue));
+            final boolean isSelected = option.value().equals(mValue);
+            bindOption(item, option);
+            item.setSelected(isSelected);
+            if (isSelected && selected != null) {
+                selected.setText(option.label());
+            }
             item.setOnClickListener(v -> {
                 if (callChangeListener(option.value())) {
                     mValue = option.value();
@@ -85,5 +101,10 @@ public class OptionsPreference extends Preference implements GroupSectionDivider
                 }
             });
         }
+    }
+
+    protected void bindOption(View item, Option option) {
+        ((ImageView) item).setImageDrawable(option.preview());
+        item.setContentDescription(option.label());
     }
 }

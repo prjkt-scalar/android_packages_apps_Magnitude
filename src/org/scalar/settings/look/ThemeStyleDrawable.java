@@ -23,38 +23,32 @@ import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
-/** Shows the accent colors of a theme style as rings of dots. */
+/** Shows the main color of a theme above its two others. */
 public class ThemeStyleDrawable extends Drawable {
 
-    private static final int GRID = 7;
-    private static final float[] RING_LIMITS = {1.5f, 2.5f, 3.7f};
-    private static final float[] RING_RADIUS = {0.44f, 0.36f, 0.26f};
-
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final int[] mColors;
+    private final int mPrimary;
+    private final int mSecondary;
+    private final int mTertiary;
 
-    ThemeStyleDrawable(int... colors) {
-        mColors = colors;
+    ThemeStyleDrawable(int primary, int secondary, int tertiary) {
+        mPrimary = primary;
+        mSecondary = secondary;
+        mTertiary = tertiary;
     }
 
     @Override
     public void draw(Canvas canvas) {
+        drawPart(canvas, mPrimary, 0f, 360f);
+        drawPart(canvas, mSecondary, 90f, 90f);
+        drawPart(canvas, mTertiary, 0f, 90f);
+    }
+
+    private void drawPart(Canvas canvas, int color, float start, float sweep) {
         final Rect bounds = getBounds();
-        final float pitch = Math.min(bounds.width(), bounds.height()) / (float) GRID;
-        final int center = GRID / 2;
-        for (int i = 0; i < GRID * GRID; i++) {
-            final int column = i % GRID;
-            final int row = i / GRID;
-            final double distance = Math.hypot(column - center, row - center);
-            for (int ring = 0; ring < RING_LIMITS.length; ring++) {
-                if (distance < RING_LIMITS[ring]) {
-                    mPaint.setColor(mColors[ring]);
-                    canvas.drawCircle(bounds.left + (column + 0.5f) * pitch,
-                            bounds.top + (row + 0.5f) * pitch, RING_RADIUS[ring] * pitch, mPaint);
-                    break;
-                }
-            }
-        }
+        mPaint.setColor(color);
+        canvas.drawArc(bounds.left, bounds.top, bounds.right, bounds.bottom, start, sweep, true,
+                mPaint);
     }
 
     @Override

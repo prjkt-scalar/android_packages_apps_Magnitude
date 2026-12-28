@@ -1,33 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ImageView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="76dp"
-    android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackgroundBorderless"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:paddingBottom="4dp">
-
-    <ImageView
-        android:id="@+id/option_preview"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:importantForAccessibility="no" />
-
-    <TextView
-        android:id="@+id/option_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textAppearance="?android:attr/textAppearanceSmall"
-        android:textColor="@color/magnitude_option_label" />
-
-    <ImageView
-        android:layout_width="6dp"
-        android:layout_height="6dp"
-        android:layout_marginTop="6dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/magnitude_option_selected" />
-</LinearLayout>
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/magnitude_option_ring"
+    android:padding="5dp"
+    android:tint="@color/magnitude_option_label" />

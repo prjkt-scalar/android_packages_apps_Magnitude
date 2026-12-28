@@ -17,9 +17,13 @@
 package org.scalar.settings.look;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+
+import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 
@@ -39,8 +43,21 @@ public class AccentColorPreferenceController extends ThemePreferenceController {
     private static final String SOURCE_PRESET = "preset";
     private static final String SOURCE_WALLPAPER = "home_wallpaper";
 
+    private Bitmap mWallpaper;
+
     public AccentColorPreferenceController(Context context, String key) {
         super(context, key);
+    }
+
+    @Override
+    public void displayPreference(PreferenceScreen screen) {
+        super.displayPreference(screen);
+        final PreviewPreference preview = screen.findPreference(PreviewPreference.KEY);
+        final Preference preference = screen.findPreference(getPreferenceKey());
+        preview.setWallpaperListener(wallpaper -> {
+            mWallpaper = wallpaper;
+            updateState(preference);
+        });
     }
 
     @Override
@@ -52,10 +69,12 @@ public class AccentColorPreferenceController extends ThemePreferenceController {
         final List<Option> options = new ArrayList<>();
         options.add(new Option(SOURCE_WALLPAPER,
                 mContext.getString(R.string.magnitude_accent_wallpaper),
-                createCircle(getWallpaperColor())));
+                mWallpaper != null ? new WallpaperDrawable(mWallpaper)
+                        : createPill(getWallpaperColor()),
+                true));
         for (int i = 0; i < values.length; i++) {
             options.add(new Option(values[i], names[i],
-                    createCircle(Color.parseColor("#" + values[i]))));
+                    createPill(Color.parseColor("#" + values[i]))));
         }
         return options;
     }
@@ -82,10 +101,11 @@ public class AccentColorPreferenceController extends ThemePreferenceController {
         }
     }
 
-    private static Drawable createCircle(int color) {
-        final GradientDrawable circle = new GradientDrawable();
-        circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(color);
-        return circle;
+    private Drawable createPill(int color) {
+        final GradientDrawable pill = new GradientDrawable();
+        pill.setCornerRadius(
+                mContext.getResources().getDimension(R.dimen.magnitude_option_size));
+        pill.setColor(color);
+        return pill;
     }
 }

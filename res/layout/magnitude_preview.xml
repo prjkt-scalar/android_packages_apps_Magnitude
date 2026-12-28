@@ -4,24 +4,30 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="8dp">
+    android:paddingTop="8dp"
+    android:paddingBottom="12dp">
 
     <org.scalar.settings.look.PreviewView
         android:id="@+id/preview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/magnitude_preview"
+        android:clipToOutline="true"
         android:importantForAccessibility="no" />
 
+    <!-- Tabs share the width, and scroll when they do not fit -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
+        android:fillViewport="true"
         android:scrollbars="none">
 
         <LinearLayout
             android:id="@+id/tabs"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal" />
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp" />
     </HorizontalScrollView>
 </LinearLayout>

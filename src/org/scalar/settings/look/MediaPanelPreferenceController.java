@@ -19,12 +19,12 @@ package org.scalar.settings.look;
 import android.content.Context;
 import android.provider.Settings;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.system.ShadePanelsPreferenceController;
 
 import org.scalar.settings.widget.OptionsPreference;
 import org.scalar.settings.widget.OptionsPreference.Option;
@@ -40,7 +40,8 @@ public class MediaPanelPreferenceController extends BasePreferenceController
 
     @Override
     public int getAvailabilityStatus() {
-        return AVAILABLE;
+        return ShadePanelsPreferenceController.isDualShadeAvailable(mContext)
+                ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
     }
 
     @Override
@@ -48,12 +49,9 @@ public class MediaPanelPreferenceController extends BasePreferenceController
         final int value = Settings.Secure.getInt(mContext.getContentResolver(),
                 Settings.Secure.QS_MEDIA_PANEL, 0);
         ((OptionsPreference) preference).setOptions(List.of(
-                createOption(0, R.string.magnitude_media_panel_both,
-                        R.drawable.magnitude_media_panel_both),
-                createOption(2, R.string.magnitude_media_panel_left,
-                        R.drawable.magnitude_media_panel_notifications),
-                createOption(1, R.string.magnitude_media_panel_right,
-                        R.drawable.magnitude_media_panel_quick_settings)),
+                createOption(0, R.string.magnitude_media_panel_both),
+                createOption(2, R.string.magnitude_media_panel_left),
+                createOption(1, R.string.magnitude_media_panel_right)),
                 String.valueOf(value));
     }
 
@@ -63,8 +61,7 @@ public class MediaPanelPreferenceController extends BasePreferenceController
                 Settings.Secure.QS_MEDIA_PANEL, (String) newValue);
     }
 
-    private Option createOption(int value, @StringRes int label, @DrawableRes int preview) {
-        return new Option(String.valueOf(value), mContext.getString(label),
-                mContext.getDrawable(preview));
+    private Option createOption(int value, @StringRes int label) {
+        return new Option(String.valueOf(value), mContext.getString(label));
     }
 }

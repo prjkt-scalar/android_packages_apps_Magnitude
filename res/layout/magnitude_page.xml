@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:foreground="?android:attr/selectableItemBackground"
-    android:minHeight="68dp">
+    android:minHeight="76dp">
 
     <ImageView
         android:id="@android:id/icon"
@@ -21,7 +21,7 @@
         android:layout_marginStart="24dp"
         android:layout_toEndOf="@android:id/icon"
         android:orientation="vertical"
-        android:paddingVertical="12dp">
+        android:paddingVertical="14dp">
 
         <TextView
             android:id="@android:id/title"
@@ -33,6 +33,7 @@
             android:id="@android:id/summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:textAppearance="?android:attr/textAppearanceSmall"
             android:textColor="?android:attr/textColorSecondary" />
     </LinearLayout>

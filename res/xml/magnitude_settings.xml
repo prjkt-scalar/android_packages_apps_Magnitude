@@ -13,12 +13,12 @@
         android:key="magnitude_look_color"
         android:title="@string/magnitude_look_color">
 
-        <org.scalar.settings.widget.OptionsPreference
+        <org.scalar.settings.widget.SwatchPreference
             android:key="magnitude_accent"
             android:title="@string/magnitude_accent_title"
             settings:controller="org.scalar.settings.look.AccentColorPreferenceController" />
 
-        <org.scalar.settings.widget.OptionsPreference
+        <org.scalar.settings.widget.SwatchPreference
             android:key="magnitude_theme_style"
             android:title="@string/magnitude_theme_style_title"
             settings:controller="org.scalar.settings.look.ThemeStylePreferenceController" />
@@ -56,7 +56,7 @@
             android:title="@string/magnitude_shade_title"
             settings:controller="org.scalar.settings.look.ShadePreferenceController" />
 
-        <org.scalar.settings.widget.OptionsPreference
+        <org.scalar.settings.widget.ChoicePreference
             android:key="magnitude_media_panel"
             android:title="@string/magnitude_media_panel_title"
             settings:controller="org.scalar.settings.look.MediaPanelPreferenceController" />
@@ -80,7 +80,7 @@
         android:key="magnitude_look_lock_screen"
         android:title="@string/magnitude_look_lock_screen">
 
-        <org.scalar.settings.widget.OptionsPreference
+        <org.scalar.settings.widget.ChoicePreference
             android:key="magnitude_media_cover"
             android:title="@string/magnitude_cover_title"
             settings:controller="org.scalar.settings.look.MediaCoverPreferenceController" />
@@ -91,12 +91,6 @@
             android:summary="@string/magnitude_scalar_field_summary"
             settings:controller="org.scalar.settings.look.ScalarFieldPreferenceController" />
     </org.scalar.settings.widget.TabCategory>
-
-    <com.android.settingslib.widget.LayoutPreference
-        android:key="magnitude_divider"
-        android:layout="@layout/magnitude_divider"
-        android:selectable="false"
-        settings:searchable="false" />
 
     <org.scalar.settings.widget.PagePreference
         android:key="magnitude_clock"

@@ -9,4 +9,14 @@
     <dimen name="magnitude_about_rings_fade">152dp</dimen>
     <dimen name="magnitude_about_ring_start">7dp</dimen>
     <dimen name="magnitude_about_ring_step">21dp</dimen>
+
+    <!-- Options, with 5dp around them for the ring -->
+    <dimen name="magnitude_option_size">54dp</dimen>
+    <dimen name="magnitude_option_min_size">40dp</dimen>
+    <dimen name="magnitude_option_column_width">62dp</dimen>
+    <dimen name="magnitude_option_row_gap">10dp</dimen>
+
+    <dimen name="magnitude_preview_min_height">160dp</dimen>
+    <dimen name="magnitude_preview_max_height">252dp</dimen>
+    <dimen name="magnitude_preview_wallpaper_height">400dp</dimen>
 </resources>

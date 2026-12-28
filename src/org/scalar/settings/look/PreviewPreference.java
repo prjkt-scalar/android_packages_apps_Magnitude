@@ -52,7 +52,10 @@ import org.scalar.settings.widget.TabCategory;
 import org.scalar.settings.widget.WallpaperImage;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
 
 /** Shows the phone with the current options above the tabs that change them. */
 public class PreviewPreference extends Preference implements GroupSectionDividerMixin {
@@ -90,6 +93,8 @@ public class PreviewPreference extends Preference implements GroupSectionDivider
     private PreviewView mView;
     private WallpaperImage mWallpaper;
     private List<AppIcon> mIcons = List.of();
+    private List<AppIcon> mDrawerIcons = List.of();
+    private Consumer<Bitmap> mWallpaperListener;
     private Track mTrack;
     private Path mIconShape;
     private boolean mThemedIcons;
@@ -107,6 +112,10 @@ public class PreviewPreference extends Preference implements GroupSectionDivider
 
     public TabCategory getSelectedTab() {
         return mSelected;
+    }
+
+    void setWallpaperListener(Consumer<Bitmap> listener) {
+        mWallpaperListener = listener;
     }
 
     void setIconShape(Path shape) {
@@ -144,9 +153,12 @@ public class PreviewPreference extends Preference implements GroupSectionDivider
         mView = (PreviewView) holder.findViewById(R.id.preview);
         final ViewGroup row = (ViewGroup) holder.findViewById(R.id.tabs);
         row.removeAllViews();
+        final LayoutInflater inflater = LayoutInflater.from(getContext());
         for (TabCategory tab : mTabs) {
-            final TextView view = (TextView) LayoutInflater.from(getContext())
-                    .inflate(R.layout.magnitude_tab, row, false);
+            if (row.getChildCount() > 0) {
+                inflater.inflate(R.layout.magnitude_tab_gap, row);
+            }
+            final TextView view = (TextView) inflater.inflate(R.layout.magnitude_tab, row, false);
             view.setText(tab.getTitle());
             view.setSelected(tab == mSelected);
             view.setOnClickListener(v -> {
@@ -177,7 +189,7 @@ public class PreviewPreference extends Preference implements GroupSectionDivider
         if (mTrack != null) {
             mView.setTrack(mTrack);
         }
-        mView.setIcons(mIcons, mIconShape, mThemedIcons);
+        mView.setIcons(mIcons, mDrawerIcons, mIconShape, mThemedIcons);
         mView.setPanels(Settings.Secure.getInt(resolver, Settings.Secure.DUAL_SHADE, 1) == 1,
                 Settings.Secure.getInt(resolver, Settings.Secure.QS_MEDIA_PANEL, 0));
         mView.setCover(Settings.System.getInt(
@@ -187,30 +199,61 @@ public class PreviewPreference extends Preference implements GroupSectionDivider
 
     private void load() {
         final Context context = getContext();
-        final int width = context.getResources().getDisplayMetrics().widthPixels;
-        final int height = Math.round(width / PreviewView.ASPECT_RATIO);
+        final int height = context.getResources()
+                .getDimensionPixelSize(R.dimen.magnitude_preview_wallpaper_height);
+        final int width = Math.round(
+                height * PreviewView.PHONE_WIDTH / PreviewView.PHONE_HEIGHT);
         ThreadUtils.postOnBackgroundThread(() -> {
             final WallpaperImage wallpaper = WallpaperImage.load(context, width, height);
-            final List<AppIcon> icons = loadIcons(context.getPackageManager());
+            final PackageManager pm = context.getPackageManager();
+            final List<ResolveInfo> apps = loadLauncherApps(pm);
+            final List<AppIcon> icons = loadIcons(pm, findHomeApps(pm, apps));
+            final List<AppIcon> drawerIcons = loadIcons(pm,
+                    apps.subList(0, Math.min(PreviewView.DRAWER_APPS, apps.size())));
             final Track track = loadTrack(context);
             ThreadUtils.postOnMainThread(() -> {
                 mWallpaper = wallpaper;
                 mIcons = icons;
+                mDrawerIcons = drawerIcons;
                 mTrack = track;
                 updateView();
+                if (wallpaper != null && mWallpaperListener != null) {
+                    mWallpaperListener.accept(wallpaper.bitmap());
+                }
             });
         });
     }
 
-    private static List<AppIcon> loadIcons(PackageManager pm) {
-        final List<AppIcon> icons = new ArrayList<>();
+    private static List<ResolveInfo> loadLauncherApps(PackageManager pm) {
+        final List<ResolveInfo> apps = new ArrayList<>(pm.queryIntentActivities(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0));
+        apps.sort(new ResolveInfo.DisplayNameComparator(pm));
+        return apps;
+    }
+
+    /** The usual apps first, then others until the home screen is full. */
+    private static List<ResolveInfo> findHomeApps(PackageManager pm, List<ResolveInfo> others) {
+        final Map<String, ResolveInfo> apps = new LinkedHashMap<>();
         for (String category : APPS) {
-            final List<ResolveInfo> apps = pm.queryIntentActivities(
+            final List<ResolveInfo> matches = pm.queryIntentActivities(
                     new Intent(Intent.ACTION_MAIN).addCategory(category), 0);
-            if (!apps.isEmpty()) {
-                final ResolveInfo app = apps.get(0);
-                icons.add(new AppIcon(app.loadLabel(pm).toString(), app.loadIcon(pm)));
+            if (!matches.isEmpty()) {
+                apps.putIfAbsent(matches.get(0).activityInfo.packageName, matches.get(0));
             }
+        }
+        for (ResolveInfo app : others) {
+            if (apps.size() >= PreviewView.HOME_APPS) {
+                break;
+            }
+            apps.putIfAbsent(app.activityInfo.packageName, app);
+        }
+        return new ArrayList<>(apps.values());
+    }
+
+    private static List<AppIcon> loadIcons(PackageManager pm, List<ResolveInfo> apps) {
+        final List<AppIcon> icons = new ArrayList<>();
+        for (ResolveInfo app : apps) {
+            icons.add(new AppIcon(app.loadLabel(pm).toString(), app.loadIcon(pm)));
         }
         return icons;
     }

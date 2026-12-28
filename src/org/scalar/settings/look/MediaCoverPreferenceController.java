@@ -19,7 +19,6 @@ package org.scalar.settings.look;
 import android.content.Context;
 import android.provider.Settings;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 
@@ -48,11 +47,10 @@ public class MediaCoverPreferenceController extends BasePreferenceController
         final int value = Settings.System.getInt(mContext.getContentResolver(),
                 Settings.System.LOCKSCREEN_MEDIA_COVER, 0);
         ((OptionsPreference) preference).setOptions(List.of(
-                createOption(0, R.string.magnitude_cover_off, R.drawable.magnitude_cover_off),
-                createOption(1, R.string.magnitude_cover_full, R.drawable.magnitude_cover_full),
-                createOption(2, R.string.magnitude_cover_blurred,
-                        R.drawable.magnitude_cover_blurred),
-                createOption(3, R.string.magnitude_cover_dots, R.drawable.magnitude_cover_dots)),
+                createOption(0, R.string.magnitude_cover_off),
+                createOption(1, R.string.magnitude_cover_full),
+                createOption(2, R.string.magnitude_cover_blurred),
+                createOption(3, R.string.magnitude_cover_dots)),
                 String.valueOf(value));
     }
 
@@ -62,8 +60,7 @@ public class MediaCoverPreferenceController extends BasePreferenceController
                 Settings.System.LOCKSCREEN_MEDIA_COVER, (String) newValue);
     }
 
-    private Option createOption(int value, @StringRes int label, @DrawableRes int preview) {
-        return new Option(String.valueOf(value), mContext.getString(label),
-                mContext.getDrawable(preview));
+    private Option createOption(int value, @StringRes int label) {
+        return new Option(String.valueOf(value), mContext.getString(label));
     }
 }

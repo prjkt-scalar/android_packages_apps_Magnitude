@@ -48,6 +48,35 @@
     </org.scalar.settings.widget.TabCategory>
 
     <org.scalar.settings.widget.TabCategory
+        android:key="magnitude_look_panel"
+        android:title="@string/magnitude_look_panel">
+
+        <org.scalar.settings.widget.ChoicePreference
+            android:key="magnitude_shade"
+            android:title="@string/magnitude_shade_title"
+            settings:controller="org.scalar.settings.look.ShadePreferenceController" />
+
+        <org.scalar.settings.widget.OptionsPreference
+            android:key="magnitude_media_panel"
+            android:title="@string/magnitude_media_panel_title"
+            settings:controller="org.scalar.settings.look.MediaPanelPreferenceController" />
+
+        <org.scalar.settings.widget.SecureSwitchPreference
+            android:key="qs_scalar_style"
+            android:title="@string/magnitude_qs_style_title"
+            android:summary="@string/magnitude_qs_style_summary"
+            android:defaultValue="true" />
+
+        <org.scalar.settings.widget.LinkPreference
+            android:key="magnitude_status_bar"
+            android:title="@string/magnitude_status_bar_title"
+            android:summary="@string/magnitude_status_bar_summary"
+            settings:searchable="false">
+            <intent android:action="org.lineageos.lineageparts.STATUS_BAR_SETTINGS" />
+        </org.scalar.settings.widget.LinkPreference>
+    </org.scalar.settings.widget.TabCategory>
+
+    <org.scalar.settings.widget.TabCategory
         android:key="magnitude_look_lock_screen"
         android:title="@string/magnitude_look_lock_screen">
 

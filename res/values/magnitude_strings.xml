@@ -18,6 +18,9 @@
     <string name="magnitude_style_rainbow">Rainbow</string>
     <string name="magnitude_style_fruit">Fruit salad</string>
 
+    <string name="magnitude_status_bar_title">Status bar</string>
+    <string name="magnitude_status_bar_summary">Clock, battery and network traffic</string>
+
     <string name="magnitude_accent_title">Accent color</string>
     <string name="magnitude_accent_wallpaper">Wallpaper</string>
     <string name="magnitude_accent_blue">Blue</string>
@@ -39,6 +42,16 @@
     <string name="magnitude_scalar_field_title">Scalar Field</string>
     <string name="magnitude_scalar_field_summary">Live wallpaper that moves with touch and music</string>
 
+    <string name="magnitude_look_panel">Panel</string>
+    <string name="magnitude_shade_title">Notifications and quick settings</string>
+    <string name="magnitude_shade_together">Together</string>
+    <string name="magnitude_shade_split">Split</string>
+    <string name="magnitude_qs_style_title">Scalar style</string>
+    <string name="magnitude_qs_style_summary">Large clock, labeled tiles and flat sliders</string>
+    <string name="magnitude_media_panel_title">Music player in the split shade</string>
+    <string name="magnitude_media_panel_both">Both</string>
+    <string name="magnitude_media_panel_left">Left</string>
+    <string name="magnitude_media_panel_right">Right</string>
     <string name="magnitude_media_panel_notifications">Notifications</string>
     <string name="magnitude_media_panel_quick_settings">Quick settings</string>
 

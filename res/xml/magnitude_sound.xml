@@ -5,6 +5,11 @@
     android:key="magnitude_sound_screen"
     android:title="@string/magnitude_sound_title">
 
+    <org.scalar.settings.widget.OptionsPreference
+        android:key="magnitude_volume_panel"
+        android:title="@string/magnitude_volume_panel_title"
+        settings:controller="org.scalar.settings.sound.VolumePanelPreferenceController" />
+
     <lineageos.preference.SystemSettingSwitchPreference
         android:key="show_app_volume"
         android:title="@string/magnitude_app_volume_title"

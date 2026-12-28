@@ -109,7 +109,12 @@
 
     <!-- Sound -->
     <string name="magnitude_sound_title">Sound</string>
-    <string name="magnitude_sound_summary">App volume and vibration</string>
+    <string name="magnitude_sound_summary">Volume panel, app volume and vibration</string>
+    <string name="magnitude_volume_panel_title">Volume panel</string>
+    <string name="magnitude_volume_default">Default</string>
+    <string name="magnitude_volume_axion">Axion</string>
+    <string name="magnitude_volume_lunaris">Lunaris</string>
+    <string name="magnitude_volume_moto">Moto</string>
     <string name="magnitude_app_volume_title">Per-app volume</string>
     <string name="magnitude_app_volume_summary">Show a slider for each playing app in the volume panel</string>
     <string name="magnitude_volume_haptics_title">Volume slider vibration</string>

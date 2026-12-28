@@ -5,37 +5,38 @@
     android:key="magnitude_clock_screen"
     android:title="@string/magnitude_clock_title">
 
-    <com.android.settingslib.widget.LayoutPreference
-        android:key="magnitude_clock_preview"
-        android:layout="@layout/magnitude_clock_preview"
-        android:selectable="false"
-        settings:searchable="false" />
+    <org.scalar.settings.widget.OptionsPreference
+        android:key="magnitude_clock_style"
+        android:title="@string/magnitude_clock_style_title"
+        settings:controller="org.scalar.settings.clock.ClockStylePreferenceController" />
 
-    <SwitchPreferenceCompat
-        android:key="magnitude_scalar_clock"
-        android:title="@string/magnitude_scalar_clock_title"
-        android:summary="@string/magnitude_scalar_clock_summary"
-        settings:controller="org.scalar.settings.clock.ScalarClockPreferenceController" />
+    <PreferenceCategory
+        android:key="magnitude_clock_dot_options"
+        android:title="@string/magnitude_clock_dots">
 
-    <ListPreference
-        android:key="magnitude_clock_transition"
-        android:title="@string/magnitude_clock_transition_title"
-        android:entries="@array/magnitude_clock_transition_entries"
-        android:entryValues="@array/magnitude_clock_transition_values"
-        android:dependency="magnitude_scalar_clock"
-        settings:controller="org.scalar.settings.clock.ClockTransitionPreferenceController" />
+        <com.android.settingslib.widget.LayoutPreference
+            android:key="magnitude_clock_preview"
+            android:layout="@layout/magnitude_clock_preview"
+            android:selectable="false"
+            settings:searchable="false" />
 
-    <lineageos.preference.SystemSettingSwitchPreference
-        android:key="lockscreen_clock_music_wave"
-        android:title="@string/magnitude_clock_music_title"
-        android:summary="@string/magnitude_clock_music_summary"
-        android:defaultValue="true"
-        android:dependency="magnitude_scalar_clock" />
+        <ListPreference
+            android:key="magnitude_clock_transition"
+            android:title="@string/magnitude_clock_transition_title"
+            android:entries="@array/magnitude_clock_transition_entries"
+            android:entryValues="@array/magnitude_clock_transition_values"
+            settings:controller="org.scalar.settings.clock.ClockTransitionPreferenceController" />
 
-    <lineageos.preference.SystemSettingSwitchPreference
-        android:key="lockscreen_clock_charge_wave"
-        android:title="@string/magnitude_clock_charge_title"
-        android:summary="@string/magnitude_clock_charge_summary"
-        android:defaultValue="true"
-        android:dependency="magnitude_scalar_clock" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="lockscreen_clock_music_wave"
+            android:title="@string/magnitude_clock_music_title"
+            android:summary="@string/magnitude_clock_music_summary"
+            android:defaultValue="true" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="lockscreen_clock_charge_wave"
+            android:title="@string/magnitude_clock_charge_title"
+            android:summary="@string/magnitude_clock_charge_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
 </PreferenceScreen>

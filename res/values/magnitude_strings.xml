@@ -64,9 +64,12 @@
 
     <!-- Clock -->
     <string name="magnitude_clock_title">Clock</string>
-    <string name="magnitude_clock_summary">Dots on the lock screen</string>
-    <string name="magnitude_scalar_clock_title">Scalar clock</string>
-    <string name="magnitude_scalar_clock_summary">Show the lock screen time as dots</string>
+    <string name="magnitude_clock_summary">Style of the lock screen time</string>
+    <string name="magnitude_clock_style_title">Lock screen clock</string>
+    <string name="magnitude_clock_default">Default</string>
+    <string name="magnitude_clock_dots">Dots</string>
+    <string name="magnitude_clock_stack">Stack</string>
+    <string name="magnitude_clock_words">Words</string>
     <string name="magnitude_clock_transition_title">When the time changes</string>
     <string name="magnitude_clock_cascade">Cascade</string>
     <string name="magnitude_clock_ripple">Ripple</string>

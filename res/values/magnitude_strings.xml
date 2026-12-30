@@ -34,6 +34,8 @@
     <string name="magnitude_accent_purple">Purple</string>
     <string name="magnitude_black_title">Pure black</string>
     <string name="magnitude_black_summary">Black background in dark theme</string>
+    <string name="magnitude_tilt_title">Tilt effect</string>
+    <string name="magnitude_tilt_summary">Pictures in About phone and Android version move with the phone</string>
 
     <string name="magnitude_look_icons">Icons</string>
     <string name="magnitude_icon_shape_title">Icon shape</string>
@@ -141,10 +143,13 @@
     <string name="magnitude_timeout_1h">1 hour</string>
 
     <!-- About phone -->
-    <string name="magnitude_build_official">Official build</string>
-    <string name="magnitude_build_unofficial">Unofficial build</string>
-    <string name="magnitude_model_official"><xliff:g id="model">%1$s</xliff:g>, official</string>
-    <string name="magnitude_model_unofficial"><xliff:g id="model">%1$s</xliff:g>, unofficial</string>
     <string name="magnitude_about_scalar" translatable="false">Scalar</string>
+    <string name="magnitude_about_codename" translatable="false">Scalar <xliff:g id="codename">%1$s</xliff:g></string>
+    <string name="magnitude_about_processor">Processor</string>
+    <string name="magnitude_about_storage">Storage</string>
+    <string name="magnitude_about_storage_total">of <xliff:g id="size">%1$s</xliff:g> <xliff:g id="unit">%2$s</xliff:g> used</string>
+    <string name="magnitude_about_memory">Memory</string>
+    <string name="magnitude_about_battery">Battery</string>
+    <string name="magnitude_about_battery_unit">mAh</string>
     <string name="magnitude_release_name" translatable="false"><xliff:g id="codename">%1$s</xliff:g>, Android <xliff:g id="version">%2$s</xliff:g></string>
 </resources>

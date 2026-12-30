@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <org.scalar.settings.about.DevicePanesView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="8dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/device_pane"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/magnitude_pane_device_min_height"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="26dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/device_name"
+                        style="@style/MagnitudePaneLabel"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textFontWeight="500"
+                        android:textSize="32sp" />
+
+                    <TextView
+                        android:id="@+id/device_codename"
+                        style="@style/MagnitudePaneLabel"
+                        android:layout_marginTop="2dp"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/user_photo"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/user_settings_title" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/MagnitudePaneLabel"
+                android:layout_marginTop="24dp"
+                android:text="@string/magnitude_about_processor"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <TextView
+                android:id="@+id/processor"
+                style="@style/MagnitudePaneValue"
+                android:layout_marginEnd="108dp"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="19sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/magnitude_pane_gap"
+            android:baselineAligned="false">
+
+            <LinearLayout
+                android:id="@+id/storage_pane"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="bottom"
+                android:minHeight="@dimen/magnitude_pane_min_height"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="14dp">
+
+                <TextView
+                    style="@style/MagnitudePaneLabel"
+                    android:text="@string/magnitude_about_storage" />
+
+                <TextView
+                    android:id="@+id/storage"
+                    style="@style/MagnitudePaneValue" />
+
+                <TextView
+                    android:id="@+id/storage_total"
+                    style="@style/MagnitudePaneLabel"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/magnitude_pane_gap"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/memory_pane"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:minHeight="@dimen/magnitude_pane_min_height"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="14dp">
+
+                    <TextView
+                        style="@style/MagnitudePaneLabel"
+                        android:text="@string/magnitude_about_memory" />
+
+                    <TextView
+                        android:id="@+id/memory"
+                        style="@style/MagnitudePaneValue" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/battery_pane"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/magnitude_pane_gap"
+                    android:gravity="bottom"
+                    android:minHeight="@dimen/magnitude_pane_min_height"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingVertical="14dp">
+
+                    <TextView
+                        style="@style/MagnitudePaneLabel"
+                        android:text="@string/magnitude_about_battery" />
+
+                    <TextView
+                        android:id="@+id/battery"
+                        style="@style/MagnitudePaneValue" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </org.scalar.settings.about.DevicePanesView>
+</FrameLayout>

@@ -29,6 +29,12 @@
             android:summary="@string/magnitude_black_summary"
             android:defaultValue="false"
             settings:searchable="false" />
+
+        <org.scalar.settings.widget.SecureSwitchPreference
+            android:key="magnitude_tilt_effect"
+            android:title="@string/magnitude_tilt_title"
+            android:summary="@string/magnitude_tilt_summary"
+            android:defaultValue="true" />
     </org.scalar.settings.widget.TabCategory>
 
     <org.scalar.settings.widget.TabCategory

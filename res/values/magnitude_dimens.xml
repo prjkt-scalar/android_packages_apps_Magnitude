@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="magnitude_about_header_height">212dp</dimen>
-    <dimen name="magnitude_about_blur_radius">32dp</dimen>
-    <dimen name="magnitude_about_logo_size">118dp</dimen>
-    <dimen name="magnitude_about_logo_center">92dp</dimen>
-    <dimen name="magnitude_about_logo_stroke">1.5dp</dimen>
-    <dimen name="magnitude_about_rings_width">288dp</dimen>
-    <dimen name="magnitude_about_rings_fade">152dp</dimen>
-    <dimen name="magnitude_about_ring_start">7dp</dimen>
-    <dimen name="magnitude_about_ring_step">21dp</dimen>
 
     <dimen name="magnitude_release_card_height">232dp</dimen>
     <dimen name="magnitude_release_card_radius">28dp</dimen>
+
+    <dimen name="magnitude_pane_device_min_height">182dp</dimen>
+    <dimen name="magnitude_pane_min_height">94dp</dimen>
+    <dimen name="magnitude_pane_gap">6dp</dimen>
+    <dimen name="magnitude_pane_radius">8dp</dimen>
 
     <!-- Options, with 5dp around them for the ring -->
     <dimen name="magnitude_option_size">54dp</dimen>

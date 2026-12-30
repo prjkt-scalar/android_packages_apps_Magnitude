@@ -146,4 +146,5 @@
     <string name="magnitude_model_official"><xliff:g id="model">%1$s</xliff:g>, official</string>
     <string name="magnitude_model_unofficial"><xliff:g id="model">%1$s</xliff:g>, unofficial</string>
     <string name="magnitude_about_scalar" translatable="false">Scalar</string>
+    <string name="magnitude_release_name" translatable="false"><xliff:g id="codename">%1$s</xliff:g>, Android <xliff:g id="version">%2$s</xliff:g></string>
 </resources>

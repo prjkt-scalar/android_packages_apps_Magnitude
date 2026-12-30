@@ -10,6 +10,9 @@
     <dimen name="magnitude_about_ring_start">7dp</dimen>
     <dimen name="magnitude_about_ring_step">21dp</dimen>
 
+    <dimen name="magnitude_release_card_height">232dp</dimen>
+    <dimen name="magnitude_release_card_radius">28dp</dimen>
+
     <!-- Options, with 5dp around them for the ring -->
     <dimen name="magnitude_option_size">54dp</dimen>
     <dimen name="magnitude_option_min_size">40dp</dimen>

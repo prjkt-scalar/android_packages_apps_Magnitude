@@ -17,10 +17,9 @@
 package org.scalar.settings.about;
 
 import android.content.Context;
-import android.view.HapticFeedbackConstants;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.view.animation.OvershootInterpolator;
+import android.os.Build;
+import android.os.SystemProperties;
+import android.widget.TextView;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
@@ -28,14 +27,8 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.settings.R;
 import com.android.settingslib.widget.GroupSectionDividerMixin;
 
-/** The Scalar logo, which turns into place when it is first shown or tapped. */
+/** Shows the release banner with the codename and Android version. */
 public class ReleaseLogoPreference extends Preference implements GroupSectionDividerMixin {
-
-    private static final float START_ROTATION = -270f;
-    private static final float OVERSHOOT = 1.1f;
-    private static final long TURN_MS = 1500L;
-
-    private boolean mShown;
 
     public ReleaseLogoPreference(Context context) {
         super(context);
@@ -46,20 +39,11 @@ public class ReleaseLogoPreference extends Preference implements GroupSectionDiv
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
-        final View logo = holder.findViewById(R.id.release_logo);
-        holder.findViewById(R.id.release_lockup).setOnClickListener(v -> turn(logo)
-                .withEndAction(() -> v.performHapticFeedback(HapticFeedbackConstants.CONFIRM)));
-        if (!mShown) {
-            mShown = true;
-            turn(logo);
-        }
-    }
-
-    private static ViewPropertyAnimator turn(View logo) {
-        logo.setRotation(START_ROTATION);
-        return logo.animate()
-                .rotation(0f)
-                .setDuration(TURN_MS)
-                .setInterpolator(new OvershootInterpolator(OVERSHOOT));
+        final Context context = getContext();
+        final String codename = SystemProperties.get("ro.scalar.codename",
+                context.getString(R.string.unknown));
+        ((TextView) holder.findViewById(R.id.release_name)).setText(context.getString(
+                R.string.magnitude_release_name, codename,
+                Build.VERSION.RELEASE_OR_PREVIEW_DISPLAY));
     }
 }

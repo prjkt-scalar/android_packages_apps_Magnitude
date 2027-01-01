@@ -52,4 +52,10 @@
         android:title="@string/magnitude_squeeze_title"
         android:summary="@string/magnitude_squeeze_summary"
         android:defaultValue="true" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="three_finger_screenshot"
+        android:title="@string/magnitude_three_finger_screenshot_title"
+        android:summary="@string/magnitude_three_finger_screenshot_summary"
+        android:defaultValue="false" />
 </PreferenceScreen>

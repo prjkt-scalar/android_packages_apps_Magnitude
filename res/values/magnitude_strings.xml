@@ -109,6 +109,8 @@
     <string name="magnitude_low_power_rr_summary">Turn off to keep the high refresh rate</string>
     <string name="magnitude_squeeze_title">Power button squeeze</string>
     <string name="magnitude_squeeze_summary">Squeeze the screen when the power button opens the assistant</string>
+    <string name="magnitude_three_finger_screenshot_title">Three finger screenshot</string>
+    <string name="magnitude_three_finger_screenshot_summary">Swipe down with three fingers to take a screenshot</string>
 
     <!-- Sound -->
     <string name="magnitude_sound_title">Sound</string>

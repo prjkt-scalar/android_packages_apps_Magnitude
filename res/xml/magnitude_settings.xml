@@ -87,6 +87,11 @@
         android:title="@string/magnitude_look_lock_screen">
 
         <org.scalar.settings.widget.ChoicePreference
+            android:key="magnitude_media_style"
+            android:title="@string/magnitude_media_style_title"
+            settings:controller="org.scalar.settings.look.MediaStylePreferenceController" />
+
+        <org.scalar.settings.widget.ChoicePreference
             android:key="magnitude_media_cover"
             android:title="@string/magnitude_cover_title"
             settings:controller="org.scalar.settings.look.MediaCoverPreferenceController" />

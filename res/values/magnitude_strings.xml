@@ -59,6 +59,9 @@
     <string name="magnitude_media_panel_quick_settings">Quick settings</string>
 
     <string name="magnitude_look_lock_screen">Lock screen</string>
+    <string name="magnitude_media_style_title">Music player</string>
+    <string name="magnitude_media_style_default">Default</string>
+    <string name="magnitude_media_style_cover">Cover</string>
     <string name="magnitude_cover_title">Music cover</string>
     <string name="magnitude_cover_off">Off</string>
     <string name="magnitude_cover_full">Full</string>

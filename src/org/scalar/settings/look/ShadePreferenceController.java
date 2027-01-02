@@ -58,7 +58,7 @@ public class ShadePreferenceController extends BasePreferenceController
     @Override
     public void updateState(Preference preference) {
         final int value = Settings.Secure.getInt(mContext.getContentResolver(),
-                Settings.Secure.DUAL_SHADE, 1);
+                Settings.Secure.DUAL_SHADE, 0);
         ((OptionsPreference) preference).setOptions(List.of(
                 createOption(0, R.string.magnitude_shade_together),
                 createOption(1, R.string.magnitude_shade_split)),

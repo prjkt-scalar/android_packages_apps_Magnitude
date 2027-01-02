@@ -190,7 +190,7 @@ public class PreviewPreference extends Preference implements GroupSectionDivider
             mView.setTrack(mTrack);
         }
         mView.setIcons(mIcons, mDrawerIcons, mIconShape, mThemedIcons);
-        mView.setPanels(Settings.Secure.getInt(resolver, Settings.Secure.DUAL_SHADE, 1) == 1,
+        mView.setPanels(Settings.Secure.getInt(resolver, Settings.Secure.DUAL_SHADE, 0) == 1,
                 Settings.Secure.getInt(resolver, Settings.Secure.QS_MEDIA_PANEL, 0));
         mView.setCover(Settings.System.getInt(
                 resolver, Settings.System.LOCKSCREEN_MEDIA_COVER, 0));

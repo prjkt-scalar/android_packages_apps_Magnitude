@@ -34,8 +34,6 @@
     <string name="magnitude_accent_purple">Purple</string>
     <string name="magnitude_black_title">Pure black</string>
     <string name="magnitude_black_summary">Black background in dark theme</string>
-    <string name="magnitude_tilt_title">Tilt effect</string>
-    <string name="magnitude_tilt_summary">Pictures in About phone and Android version move with the phone</string>
 
     <string name="magnitude_look_icons">Icons</string>
     <string name="magnitude_icon_shape_title">Icon shape</string>
@@ -88,7 +86,12 @@
 
     <!-- Screen -->
     <string name="magnitude_screen_title">Screen</string>
-    <string name="magnitude_screen_summary">Always-on display and refresh rate</string>
+    <string name="magnitude_screen_summary">Blur, movement and always-on display</string>
+    <string name="magnitude_blur_title">Blur</string>
+    <string name="magnitude_blur_summary">Blur what is behind panels and the app drawer</string>
+    <string name="magnitude_blur_battery_saver">Turned off by Battery Saver</string>
+    <string name="magnitude_tilt_title">Movement in About phone</string>
+    <string name="magnitude_tilt_summary">Pictures in About phone and Android version move with the phone</string>
     <string name="magnitude_screen_off_title">Screen-off animation</string>
     <string name="magnitude_screen_off_fade">Fade</string>
     <string name="magnitude_screen_off_crt">Old TV</string>

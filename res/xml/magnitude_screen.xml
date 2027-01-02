@@ -5,6 +5,18 @@
     android:key="magnitude_screen_screen"
     android:title="@string/magnitude_screen_title">
 
+    <SwitchPreferenceCompat
+        android:key="magnitude_blur"
+        android:title="@string/magnitude_blur_title"
+        android:summary="@string/magnitude_blur_summary"
+        settings:controller="org.scalar.settings.screen.BlurPreferenceController" />
+
+    <lineageos.preference.SecureSettingSwitchPreference
+        android:key="magnitude_tilt_effect"
+        android:title="@string/magnitude_tilt_title"
+        android:summary="@string/magnitude_tilt_summary"
+        android:defaultValue="true" />
+
     <ListPreference
         android:key="magnitude_screen_off_animation"
         android:title="@string/magnitude_screen_off_title"

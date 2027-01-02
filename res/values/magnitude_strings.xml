@@ -48,7 +48,11 @@
     <string name="magnitude_shade_together">Together</string>
     <string name="magnitude_shade_split">Split</string>
     <string name="magnitude_qs_style_title">Scalar style</string>
-    <string name="magnitude_qs_style_summary">Large clock, labeled tiles and flat sliders</string>
+    <string name="magnitude_qs_style_summary">Music card, labeled tiles and upright sliders</string>
+    <string name="magnitude_device_cards_title">Device cards</string>
+    <string name="magnitude_device_cards_off">Off</string>
+    <string name="magnitude_device_cards_connected">When connected</string>
+    <string name="magnitude_device_cards_always">Always</string>
     <string name="magnitude_media_panel_title">Music player</string>
     <string name="magnitude_media_panel_both">Both</string>
     <string name="magnitude_media_panel_left">Left</string>

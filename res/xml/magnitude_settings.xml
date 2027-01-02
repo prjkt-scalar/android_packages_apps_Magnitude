@@ -67,6 +67,11 @@
             android:summary="@string/magnitude_qs_style_summary"
             android:defaultValue="true" />
 
+        <org.scalar.settings.widget.ChoicePreference
+            android:key="magnitude_device_cards"
+            android:title="@string/magnitude_device_cards_title"
+            settings:controller="org.scalar.settings.look.DeviceCardsPreferenceController" />
+
         <org.scalar.settings.widget.LinkPreference
             android:key="magnitude_status_bar"
             android:title="@string/magnitude_status_bar_title"
